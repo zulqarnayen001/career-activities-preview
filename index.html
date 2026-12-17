@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Career exploration activities | JA Canada</title>
+<link rel="stylesheet" href="values/css/brand.css">
+<style>
+  /* Launcher for the three prototypes. For reviewers; students open each activity directly. */
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: var(--font-body, Nunito, system-ui, sans-serif); font-size: 1.0625rem; line-height: 1.55; color: #fff;
+    background: linear-gradient(160deg, #1D4B5C 0%, #15303B 46%, #15303B 100%); }
+  header { background: #fff; padding: 10px clamp(16px, 4vw, 40px); }
+  header img { height: 40px; display: block; }
+  main { max-width: 1120px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 40px) 56px; }
+  .eyebrow { font-family: var(--font-display, Montserrat, sans-serif); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; color: #E3E24F; margin: 0 0 8px; }
+  h1 { font-family: var(--font-display, Montserrat, sans-serif); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; margin: 0 0 14px; }
+  .lead { font-size: 1.2rem; max-width: 46rem; margin: 0 0 32px; color: #DDEFF2; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .tile { background: #fff; color: #22404D; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 14px 34px rgba(6,22,29,.4); }
+  .tile .art { aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
+  .tile .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tile .art .tag { position: absolute; left: 14px; bottom: 12px; background: #E3E24F; color: #22404D; font-family: var(--font-display, Montserrat, sans-serif); font-weight: 800; font-size: .85rem; padding: 5px 14px; border-radius: 999px; }
+  .t1 .art { background: #285F74; } .t2 .art { background: #00A0AF; } .t3 .art { background: #BBD153; }
+  .tile .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .tile h2 { font-family: var(--font-display, Montserrat, sans-serif); font-weight: 800; font-size: 1.45rem; margin: 0; line-height: 1.15; }
+  .tile .q { font-weight: 700; margin: 0; }
+  .tile p { margin: 0; }
+  .tile .time { font-size: .92rem; color: #3D5C68; }
+  .open { margin-top: auto; align-self: flex-start; display: inline-block; background: #E3E24F; color: #22404D; font-family: var(--font-display, Montserrat, sans-serif); font-weight: 800; text-decoration: none; padding: 13px 24px; border-radius: 14px; box-shadow: 0 4px 0 #A9A82E; }
+  .open:hover { transform: translateY(-2px); }
+  a:focus-visible { outline: 3px solid #22404D; outline-offset: 3px; border-radius: 6px; }
+  .notes a:focus-visible, .extras a:focus-visible { outline-color: #E3E24F; }
+  .extras { font-size: .92rem; color: #3D5C68; border-top: 1px solid #D5E3E6; padding-top: 10px; }
+  .extras a { color: #1F5567; font-weight: 700; }
+  .notes { margin-top: 24px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; padding: 20px 24px; }
+  .notes h2 { font-family: var(--font-display, Montserrat, sans-serif); font-size: 1.15rem; margin: 0 0 8px; }
+  .notes ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .notes a { color: #E3E24F; font-weight: 700; }
+  /* Shown when a student (or reviewer) comes back here with finished results in the link. Nothing is stored. */
+  .done-chip { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 8px; background: #22404D; color: #fff; font-family: var(--font-display, Montserrat, sans-serif); font-weight: 800; font-size: .9rem; padding: 6px 14px 6px 8px; border-radius: 999px; box-shadow: 0 4px 12px rgba(6,22,29,.35); }
+  .done-chip i { width: 24px; height: 24px; border-radius: 50%; background: #E3E24F; color: #22404D; display: grid; place-items: center; font-style: normal; font-size: .95rem; }
+  .tally { display: none; align-items: center; gap: 12px; flex-wrap: wrap; margin: -12px 0 28px; padding: 12px 18px; border-radius: 14px; background: rgba(227,226,79,.14); border: 1px solid rgba(227,226,79,.55); }
+  .tally.on { display: flex; }
+  .tally strong { font-family: var(--font-display, Montserrat, sans-serif); }
+  .tally a { color: #E3E24F; font-weight: 700; }
+  .tally a:focus-visible { outline-color: #E3E24F; }
+  code { background: rgba(255,255,255,.14); padding: 1px 6px; border-radius: 6px; font-size: .95em; }
+</style>
+</head>
+<body>
+<header><img src="values/img/ja-canada-lockup.png" alt="JA Canada"></header>
+<main>
+  <p class="eyebrow">Prototypes for review</p>
+  <h1>Three career exploration activities</h1>
+  <p class="lead">Based on the Career Exploration Journal. Each one runs on its own, takes a few minutes, works on a phone, and ends with a page the student can print or save as a PDF. Nothing is saved or sent anywhere.</p>
+
+  <p class="tally" id="tally" role="status"><strong id="tally-count"></strong> <span>Your results come with you when you open the next one.</span> <a id="tally-snap" data-carry href="my-snapshot/index.html">Open My career snapshot</a></p>
+
+  <div class="grid">
+    <article class="tile t1" data-part="v" data-badge="Compass set">
+      <div class="art" aria-hidden="true"><img src="values/img/art/freedom.webp" alt=""><span class="tag">Your compass</span></div>
+      <div class="body">
+        <h2>Values</h2>
+        <p class="q">What matters most to you at work?</p>
+        <p>A bracket of 16 statements. Pick one of two, 14 times, and your top 2 values come out the other end. A compass fills the screen while you play: each pick flies to its gem, and at the end you open your top values from the compass itself.</p>
+        <p class="time">About 3 minutes</p>
+        <a class="open" data-carry href="values/index.html">Open Values</a>
+        <p class="extras">Review: <a href="values/index.html?review=1">show draft tags</a> · <a href="values/index.html?no3d=1">without 3D</a></p>
+      </div>
+    </article>
+
+    <article class="tile t2" data-part="i" data-badge="Town built">
+      <div class="art" aria-hidden="true"><img src="interests-skills/img/art/scene-3.webp" alt=""><span class="tag">Your map</span></div>
+      <div class="body">
+        <h2>Interests &amp; Skills</h2>
+        <p class="q">What do you like doing, and what are you building skill in?</p>
+        <p>Six everyday scenes, one thing to do at a time: “I’d enjoy this” or “Not for me”. Every yes builds a piece of a small town. At the end you open your top interest areas from the town, then look at jobs, school subjects and booths. There’s a quick skills check too, one skill at a time.</p>
+        <p class="time">About 6 minutes</p>
+        <a class="open" data-carry href="interests-skills/index.html?items=ja">Open Interests &amp; Skills</a>
+        <p class="extras"><strong>Two versions to compare:</strong> the button opens our own 36 items (can go to French). <a href="interests-skills/index.html?items=onet">Open the O*NET version</a>: the 60 items as agreed on the call, word for word, English only.</p>
+        <p class="extras">Review: <a href="interests-skills/index.html?items=ja&amp;review=1">show draft tags</a> · <a href="interests-skills/index.html?items=ja&amp;no3d=1">without 3D</a></p>
+      </div>
+    </article>
+
+    <article class="tile t3" data-part="w" data-badge="Workday built">
+      <div class="art" aria-hidden="true"><img src="work-preferences/img/art/q01-1.webp" alt=""><span class="tag">Your workday</span></div>
+      <div class="body">
+        <h2>Work Preferences</h2>
+        <p class="q">What kind of workday fits you?</p>
+        <p>17 this-or-that questions with pictures, one per screen, with “No preference” and “Not sure yet” on every one. A quick sort after each part, then your 3 must-haves, while a small workplace is put together from your answers.</p>
+        <p class="time">About 5 minutes</p>
+        <a class="open" data-carry href="work-preferences/index.html">Open Work Preferences</a>
+        <p class="extras">Review: <a href="work-preferences/index.html?review=1">show draft tags</a> · <a href="work-preferences/index.html?no3d=1">without 3D</a></p>
+      </div>
+    </article>
+  </div>
+
+  <section class="notes snap" aria-labelledby="snap-h">
+    <h2 id="snap-h">And one page that pulls them together</h2>
+    <p style="margin:0 0 12px">Each results page links to <strong>My career snapshot</strong>: the student’s top values, interest areas, skills and work must-haves on one page, next to the journal’s “Top 3 Careers” table. Nothing is stored. The results travel in the link from one activity to the next. It’s optional, and each activity still works alone.</p>
+    <p style="margin:0"><a data-carry href="my-snapshot/index.html">Open My career snapshot</a> (empty until you finish an activity and follow its link)</p>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">For reviewers</h2>
+    <ul>
+      <li>Wording from the journal is used word for word. New wording is a draft: open an activity with “show draft tags” to see which lines those are.</li>
+      <li>Each activity opens with a choice: start with sound (a host voice, sound effects and a little music) or without. Try both.</li>
+      <li>Every activity has an “All activities” link at the top that brings you back here. Finished results come back with you, so you can do all three in any order and end on the snapshot page. Leaving an activity partway through loses that activity’s answers, since nothing is stored.</li>
+      <li>“Without 3D” shows what a student sees on a device that can’t run the 3D.</li>
+    </ul>
+  </section>
+</main>
+<script>
+/* Finished results arrive in the part of the address after the # sign (the browser never sends that part anywhere).
+   This page only checks which activities are done, marks them, and passes the same piece of address on to the next link.
+   Nothing is stored: no cookies, no local storage. */
+(function () {
+  "use strict";
+  var raw = "", done = {};
+  try {
+    var m = /[#&]s=([A-Za-z0-9_\-]+)/.exec(window.location.hash || "");
+    if (m) {
+      var o = JSON.parse(decodeURIComponent(escape(window.atob(m[1].replace(/-/g, "+").replace(/_/g, "/")))));
+      if (o && typeof o === "object" && !Array.isArray(o)) {
+        raw = m[1];
+        ["v", "i", "w"].forEach(function (k) { if (o[k] && typeof o[k] === "object") done[k] = true; });
+      }
+    }
+  } catch (e) { raw = ""; done = {}; }
+  try { if (window.location.hash && window.history.replaceState) window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e2) { /* fine */ }
+  if (!raw) return;
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-carry]"), function (a) {
+    a.setAttribute("href", a.getAttribute("href").split("#")[0] + "#s=" + raw);
+  });
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll("article[data-part]"), function (tile) {
+    if (!done[tile.getAttribute("data-part")]) return;
+    n += 1;
+    var chip = document.createElement("span");
+    chip.className = "done-chip";
+    var tick = document.createElement("i");
+    tick.setAttribute("aria-hidden", "true");
+    tick.textContent = "\u2713";
+    chip.appendChild(tick);
+    chip.appendChild(document.createTextNode(tile.getAttribute("data-badge")));
+    tile.querySelector(".art").appendChild(chip);
+    var h = tile.querySelector("h2");
+    var sr = document.createElement("span");
+    sr.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+    sr.textContent = " (done)";
+    h.appendChild(sr);
+  });
+  if (n) {
+    document.getElementById("tally-count").textContent = n + " of 3 done.";
+    document.getElementById("tally").classList.add("on");
+  }
+})();
+</script>
+</body>
+</html>

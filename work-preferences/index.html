@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/brand.css">
+<link rel="stylesheet" href="css/kit.css">
+<link rel="stylesheet" href="css/activity.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body class="kit-v3">
+<a class="skip" href="#main" data-k="common.skip"></a>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="topbar">
+  <img class="logo" src="img/ja-canada-lockup.png" alt="" data-k-alt="common.logoAlt">
+
+  <span class="spacer"></span>
+  <button class="toggle" id="toggle-sound" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-k="common.sound"></span></button>
+  <button class="toggle t-music" id="toggle-music" type="button" aria-pressed="true" hidden><span class="dot" aria-hidden="true"></span><span data-k="common.music"></span></button>
+  <button class="toggle" id="toggle-motion" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-k="common.motion"></span></button>
+</header>
+
+<div class="hud" id="hud" hidden>
+  <div id="play-bar"></div>
+  <span id="togo-label"></span>
+</div>
+<main id="main" tabindex="-1">
+
+
+  <section class="screen is-cover" id="screen-intro" aria-labelledby="intro-title" data-music="low">
+    <div class="hero-stage" id="slot-intro"></div>
+    <div id="beat-stage">
+      <h1 class="title" id="intro-title" data-k="intro.title"></h1>
+      <div class="after-cover" id="beats"></div>
+    </div>
+    <div class="after-cover caption-slot"><p class="caption-line" hidden></p></div>
+        <p class="cover-hook cover-only" data-k="intro.hook"></p>
+        <div class="cover-meta cover-only"><span class="pill" data-k="cover.time"></span><span class="pill" data-k="cover.private"></span></div>
+        <div class="cover-actions cover-only">
+          <button class="btn" type="button" data-cover="sound"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-8.2v2.1a7 7 0 0 1 0 12.2v2.1a9 9 0 0 0 0-16.4z"/></svg><span data-k="cover.withSound"></span></button>
+          <button class="btn btn-ghost" type="button" data-cover="quiet" data-k="cover.noSound"></button>
+        </div>
+        <p class="cover-note cover-only" data-k="cover.note"></p>
+
+    <div class="after-cover" id="intro-controls">
+      <button class="btn" id="start" type="button" data-k="intro.start"></button>
+      <button class="btn btn-ghost" id="listen" type="button" data-k="common.listen"></button>
+      <button class="linkish" id="skip-intro" type="button" data-k="common.skipIntro"></button>
+    </div>
+    <p class="credit after-cover" data-k="intro.credit"></p>
+  </section>
+
+  <section class="screen" id="screen-group" aria-labelledby="group-title" data-music="low" hidden>
+    <div class="hero-stage" id="slot-group"></div>
+    <h1 class="rise" id="group-title"></h1>
+    <p class="rise" id="group-text"></p>
+    <div class="actions rise">
+      <button class="btn" id="group-go" type="button"></button>
+      <button class="linkish" id="group-back" type="button" data-k="play.back"></button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-play" aria-labelledby="play-prompt" hidden>
+    <div class="hero-stage" id="slot-play"></div>
+    <p class="sr-only" id="stage-desc"></p>
+    <h1 id="play-prompt" tabindex="-1"><span class="sr-only" id="play-topic"></span><span data-k="play.prompt"></span></h1>
+    <div id="options" role="group" aria-labelledby="play-prompt"></div>
+    <div id="alt-row"></div>
+    <p id="play-hint"></p>
+    <button class="linkish" id="back" type="button" data-k="play.back"></button>
+  </section>
+
+  <section class="screen" id="screen-quick" aria-labelledby="quick-title" data-beats data-caption-duplicate hidden>
+    <div class="hero-stage" id="slot-quick"></div>
+    <p class="eyebrow" data-k="quick.eyebrow"></p>
+    <h1 id="quick-title" data-k="quick.title"></h1>
+    <p class="instruction" data-k="quick.text"></p>
+    <p id="quick-count"></p>
+    <div class="tiles" id="quick-list" role="group" aria-labelledby="quick-title"></div>
+    <div class="quick-controls">
+      <div class="actions">
+        <button class="btn" id="quick-go" type="button"></button>
+        <button class="linkish" id="quick-skip" type="button" data-k="quick.skip"></button>
+        <button class="linkish" id="quick-back" type="button" data-k="play.back"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-must" aria-labelledby="must-title" data-host="must" data-beats data-caption-duplicate hidden>
+    <div class="hero-stage" id="slot-must"></div>
+    <p class="eyebrow" data-k="must.eyebrow3"></p>
+    <h1 id="must-title" data-k="must.title"></h1>
+    <p class="instruction" data-k="must.text"></p>
+    <div class="slot-bar">
+      <div id="must-slots"></div>
+      <p id="must-count" role="status"></p>
+    </div>
+    <div class="tiles" id="must-list" role="group" aria-labelledby="must-title"></div>
+    <div class="actions">
+      <button class="btn" id="must-go" type="button" data-k="must.next"></button>
+      <button class="linkish" id="must-back" type="button" data-k="play.back"></button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-results" aria-labelledby="results-title" data-music="full" data-music-for="18" hidden>
+    <div class="hero-stage" id="slot-results"></div>
+    <div class="caption-slot"><p class="caption-line" hidden></p></div>
+    <section class="walk-step">
+      <h1 id="results-title" data-k="results.walk.steps.0"></h1>
+      <div id="spots"></div>
+      <p id="results-lead"></p>
+      <div class="find-actions">
+        <span id="open-hint" data-k="results.walk.openHint"></span>
+        <span id="opened" role="status"></span>
+        <button class="linkish" id="open-all" type="button" data-k="results.walk.openAll"></button>
+      </div>
+      <div id="top-cards"></div>
+      <p id="must-empty" data-k="results.mustEmpty"></p>
+    </section>
+    <section class="walk-step" hidden>
+      <h1 data-k="results.walk.steps.1"></h1>
+      <p class="tip" id="scene-caption"></p>
+      <div class="grid-2" id="sort-cards"></div>
+    </section>
+    <section class="walk-step" hidden>
+      <h1 data-k="results.walk.steps.2"></h1>
+      <div class="grid-2 topics">
+        <div class="panel">
+          <h2 class="section-title" data-k="results.openTitle"></h2>
+          <div id="open-box"></div>
+        </div>
+        <div class="panel">
+          <h2 class="section-title" data-k="results.unsureTitle"></h2>
+          <div id="unsure-box"></div>
+        </div>
+      </div>
+
+    </section>
+    <section class="walk-step" hidden>
+      <h1 data-k="results.walk.steps.3"></h1>
+      <div class="take-grid">
+        <div class="panel-light on-light">
+          <h2 class="section-title" data-k="results.checkTitle"></h2>
+          <p id="check-text"></p>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+        <div class="panel-light on-light">
+          <h2 class="section-title" data-k="results.carryTitle"></h2>
+          <p class="carry-q" id="carry-q"></p>
+          <p data-k="results.carryText"></p>
+          <p style="margin-top:14px"><a class="btn btn-dark btn-sm" id="cec-link" target="_blank" rel="noopener"><span data-k="results.cecLink"></span> <span class="sr-only" data-k="common.newTab"></span></a></p>
+        </div>
+
+        <div class="panel-light on-light">
+          <h2 class="section-title" data-k="results.stepTitle"></h2>
+          <p data-k="results.stepText"></p>
+          <div class="steps" id="steps" role="radiogroup" aria-label="" data-k-label="results.stepTitle"></div>
+          <div style="margin-top:12px">
+            <label class="field" for="own-step" data-k="results.stepOwn"></label>
+            <input class="own-step" id="own-step" type="text" maxlength="120" autocomplete="off" aria-describedby="own-hint">
+            <p class="ps-hint" id="own-hint" data-k="results.stepOwnHint"></p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="panel takeaway">
+            <h2 class="section-title" data-k="results.takeawayTitle"></h2>
+            <p data-k="results.takeaway"></p>
+          </div>
+          <div class="panel">
+            <h2 class="section-title" data-k="results.talkTitle"></h2>
+            <p data-k="results.talkText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="walk-step" hidden>
+      <div id="badge"></div>
+      <div class="summary card on-light">
+        <h1 data-k="results.walk.steps.4"></h1>
+        <p data-k="results.walk.cardText"></p>
+        <div id="card-lists"></div>
+        <p id="my-step"></p>
+        <button class="btn" id="print" type="button" data-k="common.print"></button>
+        <p data-k="common.printTip"></p>
+      </div>
+      <div class="extras">
+        <div class="note">
+          <h2 data-k="results.snapshotTitle"></h2>
+          <p data-k="results.snapshot"></p>
+          <p data-k="results.closing"></p>
+          <button class="linkish" id="change" type="button" data-k="results.change"></button>
+        </div>
+        <section id="snap-panel" hidden></section>
+        <details class="panel fold">
+          <summary data-k="results.allTitle"></summary>
+          <div id="all-answers"></div>
+        </details>
+        <button class="btn btn-ghost" id="restart" type="button" data-k="common.restart"></button>
+      </div>
+    </section>
+    <nav id="walk-nav" data-k-label="results.eyebrow"></nav>
+  </section>
+</main>
+<!-- The one shared 3D stage. The script moves it between the slots above. -->
+<div class="stage3d" id="stage" aria-hidden="true">
+  <canvas></canvas>
+  <div class="fallback2d" id="stage-2d"></div>
+</div>
+
+<!-- Printout: built by the script when results are ready -->
+<section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
+
+<div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/content.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

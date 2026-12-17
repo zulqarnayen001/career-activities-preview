@@ -1,0 +1,36 @@
+/* The printout / PDF. Only the print sheet prints: white paper, dark text, one page where possible.
+   Works for Letter and A4. Students choose "Save as PDF" in the print window to keep a file. */
+
+@page { margin: 12mm; }
+
+@media print {
+  html, body { background: #fff !important; color: #22404D !important; font-size: 10.5pt; }
+  .backdrop, .topbar, main > .screen, .confetti, .skip, #announcer { display: none !important; }
+  .print-sheet { display: block !important; color: #22404D; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .ps-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 3px solid #285F74; padding-bottom: 8px; margin-bottom: 10px; }
+  .ps-head img { height: 34px; }
+  .ps-head .ps-title { font-family: var(--font-display); font-weight: 800; font-size: 17pt; color: #22404D; }
+  .ps-meta { display: flex; justify-content: space-between; gap: 16px; font-size: 9.5pt; margin-bottom: 10px; }
+  .ps-meta .line { display: inline-block; min-width: 55mm; border-bottom: 1px solid #22404D; height: 1.1em; vertical-align: bottom; }
+
+  .ps-h { font-family: var(--font-display); font-weight: 800; font-size: 11.5pt; color: #285F74; margin: 10px 0 4px; }
+  .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .ps-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 12px; }
+  .ps-box { border: 1.5px solid #285F74; border-radius: 8px; padding: 7px 9px; break-inside: avoid; }
+  .ps-box.fill { background: #EEF3F4; }
+  .ps-box.yellow { background: #F3F2B3; border-color: #22404D; }
+  .ps-box h4 { font-family: var(--font-display); font-weight: 800; font-size: 11pt; margin: 0 0 2px; color: #22404D; }
+  .ps-box p { margin: 0 0 2px; }
+  .ps-small { font-size: 8.8pt; color: #22404D; }
+  .ps-tag { display: inline-block; border: 1.2px solid #22404D; border-radius: 999px; padding: 0 7px; margin: 2px 3px 0 0; font-size: 9pt; }
+  .ps-tag.on { background: #22404D; color: #fff; font-weight: 700; }
+  .ps-list { margin: 2px 0 0; padding-left: 16px; }
+  .ps-list li { margin: 1px 0; }
+  .ps-write { border-bottom: 1px solid #22404D; height: 7mm; }
+  .ps-art { display: block; margin: 0 auto; max-height: 62mm; max-width: 100%; }
+  .ps-foot { margin-top: 10px; padding-top: 6px; border-top: 1px solid #99D9DF; font-size: 8.5pt; display: flex; justify-content: space-between; gap: 12px; }
+  .ps-credit { font-size: 7.6pt; margin-top: 4px; }
+  a { color: #22404D; text-decoration: none; }
+}

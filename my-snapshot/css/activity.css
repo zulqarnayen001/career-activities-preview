@@ -1,0 +1,53 @@
+/* MY CAREER SNAPSHOT: styles for this page only. Shared pieces are in kit.css. */
+#screen-snapshot { display: grid; gap: 22px; }
+.snap-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .snap-grid { grid-template-columns: 1fr 1fr; } }
+.part { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.part header { padding: 14px 20px; background: var(--pc); color: var(--pi); }
+.part header h2 { font-size: 1.2rem; font-weight: 800; }
+.part header p { font-size: .92rem; }
+.part .p-body { padding: 16px 20px 18px; display: grid; gap: 10px; flex: 1; align-content: start; }
+.part .p-sub { font-family: var(--font-display); font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.tags li { background: var(--ja-optimistic-ice); border-radius: 999px; padding: 5px 14px; font-weight: 700; }
+.tags.soft li { background: #EEF3F4; font-weight: 400; }
+.part .p-empty { color: var(--ink-soft); }
+.part .p-foot { margin-top: auto; padding-top: 6px; }
+.part .p-foot a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; display: inline-block; min-height: 32px; }
+.part .p-foot a.btn { text-decoration: none; }
+
+.careers { display: grid; gap: 14px; }
+.career-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .career-grid { grid-template-columns: repeat(3, 1fr); } }
+.career { background: #fff; border-radius: 16px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.career label { font-family: var(--font-display); font-weight: 800; }
+.career input[type="text"] { width: 100%; min-height: 48px; border-radius: 12px; border: 2px solid var(--ink-soft); padding: 8px 12px; font: inherit; color: var(--ink); }
+.career input[type="text"]:focus-visible { outline: 3px solid var(--focus-on-light); outline-offset: 2px; }
+.career fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.career legend { font-weight: 700; font-size: .95rem; padding: 0; margin-bottom: 4px; }
+.career .chip { min-height: 44px; padding: 6px 14px; font-size: .95rem; }
+.career .none { font-size: .9rem; color: var(--ink-soft); }
+.career .fit { font-size: .9rem; font-weight: 700; color: var(--ink-soft); min-height: 1.4em; }
+textarea.own-step { resize: vertical; }
+
+/* Printout */
+.ps-career { break-inside: avoid; }
+.ps-career h4 { margin: 0 0 4px; }
+.ps-career .ps-small { margin: 2px 0; }
+.part header .p-kicker { font-family: var(--font-display); font-weight: 800; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 2px; }
+
+/* Version 3: the three finishing markers under the page title */
+.badge-row { margin: 4px 0 22px; text-align: center; }
+.badge-row ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.badge-row li { display: inline-flex; align-items: center; gap: 12px; text-align: left; padding: 8px 18px 8px 8px; border-radius: 999px; border: 2px dashed rgba(255,255,255,.38); color: #C9DDE2; }
+.badge-row .medal { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed rgba(255,255,255,.38); flex: none; }
+.badge-row .b-text { display: grid; line-height: 1.2; }
+.badge-row strong { font-family: var(--font-display); font-weight: 800; font-size: 1.0625rem; }
+.badge-row .b-state { font-size: .9375rem; }
+.badge-row li.is-done { border: 2px solid #E3E24F; background: rgba(227,226,79,.12); color: #fff; }
+.badge-row li.is-done .medal { background: #E3E24F; border: 3px solid #fff; color: #22404D; box-shadow: 0 0 0 3px rgba(227,226,79,.35); }
+.badge-row li.is-done .b-state { color: #E3E24F; font-weight: 700; }
+.badge-count { margin: 10px 0 0; font-size: 1rem; color: #DDEFF2; }
+@media print { .badge-row { display: none; } }
+.badge-row li:not(.is-done) .medal { background: transparent; color: #C9DDE2; box-shadow: none; }
+.badge-row li .medal::after { content: none; }

@@ -1,0 +1,62 @@
+/* JA Canada brand tokens for the career activities.
+   Every colour and font lives here, so the look can be changed in one place.
+   Colours come from the JA 2023 Color Palette (brand assets\COLOR PALETTE).
+   Contrast notes are measured ratios (WCAG 2.2 AA needs 4.5:1 for body text, 3:1 for large text and UI). */
+
+@font-face { font-family: "Montserrat"; src: url("../fonts/Montserrat-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/Montserrat-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/Nunito-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/Nunito-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* JA primary palette */
+  --ja-boundless-blue: #285F74;
+  --ja-empowered-yellow: #E3E24F;
+  --ja-resilient-turquoise: #00A0AF;
+  --ja-gritty-green: #BBD153;
+  --ja-optimistic-ice: #C2EDF0;
+  --ja-blue-black: #22404D;
+
+  /* JA secondary palette */
+  --ja-pale-blue: #99D9DF;
+  --ja-off-white: #EEF3F4;
+  --ja-key-lime: #8FC440;
+  --ja-pale-yellow: #F3F2B3;
+  --ja-teal-blue: #008B9C;
+  --ja-grass-green: #009424;
+  --ja-aqua: #00C0CA;
+  --ja-jade: #46B17B;
+  --ja-cerulean: #28708B;
+  --ja-forest-green: #00763D;
+
+  /* Roles */
+  --stage: #15303B;                 /* page background: a deeper shade of Blue-Black */
+  --stage-2: #1D3D4A;
+  --stage-raised: #244655;          /* panels on the stage */
+  --on-stage: #FFFFFF;              /* 13.6:1 on --stage */
+  --on-stage-soft: var(--ja-optimistic-ice); /* 10.8:1 on --stage, 8.0:1 on --stage-raised */
+  --card: #FFFFFF;
+  --card-soft: var(--ja-off-white);
+  --ink: var(--ja-blue-black);      /* 11.0:1 on white */
+  --ink-soft: var(--ja-boundless-blue); /* 7.0:1 on white */
+  --link-on-light: var(--ja-cerulean);  /* 5.6:1 on white */
+  --accent: var(--ja-empowered-yellow); /* 8.0:1 with Blue-Black text */
+  --accent-ink: var(--ja-blue-black);
+  --accent-2: var(--ja-aqua);       /* 6.2:1 on --stage */
+  --line-on-stage: rgba(194, 237, 240, .30);
+  --line-on-card: #C9D6DA;
+
+  --focus-on-dark: var(--ja-empowered-yellow);
+  --focus-on-light: var(--ja-blue-black);
+
+  /* Type */
+  --font-display: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-body: "Nunito", "Segoe UI", Arial, sans-serif;
+
+  /* Shape and motion */
+  --radius: 18px;
+  --radius-sm: 10px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --shadow-card: 0 10px 30px rgba(6, 22, 29, .35);
+}
